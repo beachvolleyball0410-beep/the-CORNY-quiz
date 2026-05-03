@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>The CORNY Quiz</title>
+  <style>
+    body {
+      background: #111;
+      color: white;
+      text-align: center;
+      font-family: Arial;
+    }
+
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      background: #333;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+
+    button:hover {
+      background: #555;
+    }
+  </style>
+</head>
+<body>
+
+<h1>THE CORNY QUIZ 😭</h1>
+<p id="lives">Lives: 3</p>
+<h2 id="question">Loading...</h2>
+
+<div id="answers"></div>
+
+<script>
+let lives = 3;
+let currentQuestion = 0;
+
+const questions = [
+  {
+    q: "Bro said 'trust me bro'... do you trust him?",
+    answers: ["Yes", "No", "Maybe", "Who is bro"],
+    correct: 3
+  },
+  {
+    q: "Typa song you play after failing a test 😭",
+    answers: ["Happy song", "Sad edit song", "Phonk", "Baby shark"],
+    correct: 1
+  },
+  {
+    q: "Click the correct answer",
+    answers: ["This one", "Nope", "Still wrong", "Wrong"],
+    correct: 1
+  },
+  {
+    q: "Which one is NOT valid?",
+    answers: ["W", "L", "Mid", "7"],
+    correct: 3
+  },
+  {
+    q: "Final question: are you corny?",
+    answers: ["Yes", "No", "Idk", "I'm him"],
+    correct: 0
+  }
+];
+
+function loadQuestion() {
+  if (currentQuestion >= questions.length) {
+    document.body.innerHTML = "<h1>😭 YOU ARE CORNY 😭 Son I'm Crine 😭 😭 😭 </h1>";
+    return;
+  }
+
+  let q = questions[currentQuestion];
+  document.getElementById("question").innerText = q.q;
+
+  let answersDiv = document.getElementById("answers");
+  answersDiv.innerHTML = "";
+
+  q.answers.forEach((ans, index) => {
+    let btn = document.createElement("button");
+    btn.innerText = ans;
+
+    // troll: button moves away
+    if (currentQuestion === 2 && index === 0) {
+      btn.onmouseover = () => {
+        btn.style.position = "absolute";
+        btn.style.left = Math.random() * 80 + "%";
+        btn.style.top = Math.random() * 80 + "%";
+      };
+    }
+
+    btn.onclick = () => checkAnswer(index);
+    answersDiv.appendChild(btn);
+  });
+}
+
+function checkAnswer(index) {
+  let correct = questions[currentQuestion].correct;
+
+  if (index === correct) {
+    currentQuestion++;
+    loadQuestion();
+  } else {
+    lives--;
+    document.getElementById("lives").innerText = "Lives: " + lives;
+
+    if (lives <= 0) {
+      document.body.innerHTML = "<h1>💀 GAME OVER 💀<br>I think you should play steal a brainrot bro.</h1>";
+    }
+  }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
